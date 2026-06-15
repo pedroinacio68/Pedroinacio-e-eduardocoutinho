@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
+import Sidebar from "@/components/Sidebar";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const poppins = Poppins({
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
 });
 
@@ -23,11 +20,52 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    <html lang="pt-BR"
+      className={`${poppins.className} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <main className="min-h-screen w-full bg-slate-300">
+          {/* Navbar */}
+          <header className="flex h-16 w-full items-center justify-between bg-green-900 px-3 text-white shadow-md">
+            <h1 className="text-xl font-bold">
+              Cadeiras de Rodas Tecnológicas
+            </h1>
+
+            <div className="rounded-md bg-neutral-800 px-4 py-2 text-sm font-semibold text-blue-500" >
+              <Link href="/intergrantes">
+              Integrantes
+              </Link>
+            </div>
+          </header>
+
+          {/* Sidebar e Conteúdo principal */}
+          <div className="grid min-h-[calc(100vh-4rem)] w-full grid-cols-[16rem_1fr]">
+            {/* Coluna Esquerda */}
+            <aside className="h-full bg-gray-400 shadow-lg shadow-gray-500">
+              <div className="flex h-full flex-col p-4">
+
+                <nav className="flex flex-col gap-2 text-black">
+
+                  <Sidebar />
+
+                </nav>
+
+              </div>
+            </aside>
+
+            {/* Coluna Direita */}
+            <section className="min-h-full w-full">
+              <div className="w-full p-4">
+                <div className="mb-6">
+
+                  {children}
+
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </body>
     </html>
   );
 }
